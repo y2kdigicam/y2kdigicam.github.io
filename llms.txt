@@ -1,0 +1,7 @@
+# Y2K Digicam — CCD/99
+
+Local photo and video editor with six camcorder looks.
+
+- [MCP connector and setup](https://github.com/y2kdigicam/y2kdigicam.github.io/tree/main/agent)
+
+Use list_presets to discover names and render_media with an absolute local input path. Requires a locally installed stdio MCP server. The website does not accept file uploads.
