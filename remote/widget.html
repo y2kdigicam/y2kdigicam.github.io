@@ -1,0 +1,72 @@
+<!doctype html><html><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>/*STYLE*/
+#root{position:fixed;left:-3000px;width:1500px;height:950px;pointer-events:none}
+body{height:auto;overflow:auto}
+#panel{padding:20px;display:grid;gap:14px;background:#111216;border-radius:16px}
+#panel button,#panel select,#panel a{color:white;background:#292a31;border:0;padding:12px;border-radius:9px;text-align:center;cursor:pointer;max-width:100%}
+#panel button,#panel a{background:#245be1;font-weight:600}
+#panel :disabled{opacity:.55}
+#preview>*{display:block;max-width:100%;max-height:360px;margin:auto}
+</style>
+<div id="panel"><strong>CCD/99　·　Y2K Digicam</strong>
+<select aria-label="Camera preset" id="look"></select>
+<input type="file" id="media" accept=".jpg,.jpeg,.png,.webp,.mp4,.mov,.webm">
+<button id="render" disabled>Apply preset</button>
+<div role="status" id="statusText">Choose a photo or video. Rendering runs in this browser.</div>
+<div id="preview"></div><a id="save" hidden>Download</a></div>
+<div id="root" inert aria-hidden="true"></div>
+<script>
+const $=id=>document.getElementById(id), rootEl=$('root'), look=$('look'), run=$('render'), save=$('save')
+const names=__PRESETS__
+for(const name of names)look.add(new Option(name,name))
+function update(result){if(names.includes(result?.preset))look.value=result.preset}
+update(window.openai?.toolOutput)
+window.addEventListener('openai:set_globals',e=>update(e.detail.globals.toolOutput))
+window.addEventListener('message',e=>{
+ if(e.source!==parent)return
+ if(e.data?.id===99&&e.data.result)parent.postMessage({jsonrpc:'2.0',method:'ui/notifications/initialized',params:{}},'*')
+ if(e.data?.method==='ui/notifications/tool-result')update(e.data.params.structuredContent)
+})
+if(parent!==window)parent.postMessage({jsonrpc:'2.0',id:99,method:'ui/initialize',params:{protocolVersion:'2026-01-26',appInfo:{name:'Y2K Digicam',version:'1.0.0'},appCapabilities:{}}},'*')
+const say=s=>$('statusText').textContent=s
+const wait=async fn=>{for(let i=0;i<200;i++){const v=fn();if(v)return v;await new Promise(r=>setTimeout(r,100))}throw Error('Could not open media. Check browser codec and WebGL support.')}
+const press=async label=>{
+ const b=await wait(()=>[...rootEl.querySelectorAll('button')].find(b=>b.textContent.trim()===label&&!b.disabled))
+ b.click()
+ await new Promise(r=>setTimeout(r,120))
+}
+let busy=false
+const originalClick=HTMLAnchorElement.prototype.click
+HTMLAnchorElement.prototype.click=function(){
+ if(!busy||!this.href.startsWith('blob:'))return originalClick.call(this)
+ const name=this.download
+ fetch(this.href).then(r=>r.blob()).then(blob=>{
+ const el=document.createElement(blob.type.startsWith('video')?'video':'img')
+ el.controls=true
+ el.src=save.href=URL.createObjectURL(blob)
+ $('preview').replaceChildren(el)
+ save.download=name
+ save.hidden=false
+ say('Ready to download. Reopen the editor to start another render.')
+ busy=false
+ }).catch(()=>say('Export failed. Reopen the editor and try again.'))
+}
+$('media').onchange=()=>run.disabled=!$('media').files.length
+run.onclick=async()=>{
+ run.disabled=look.disabled=$('media').disabled=true
+ say('Rendering… Keep this window open.')
+ try{
+ const input=await wait(()=>rootEl.querySelector('input[type=file]'))
+ input.files=$('media').files
+ input.dispatchEvent(new Event('change',{bubbles:true}))
+ await wait(()=>/Source:\s*\d+×/.test(rootEl.textContent))
+ await press('Presets')
+ await press(look.value)
+ await press('Original')
+ await press('Export')
+ busy=true
+ await press('Render & Download')
+ setTimeout(()=>{if(busy)say('Rendering is taking longer than expected. If export stalls, reopen with a shorter clip.')},120000)
+ }catch(e){say(e.message+' Reopen to retry.')}
+}
+</script><script type="module">/*EDITOR*/</script></html>

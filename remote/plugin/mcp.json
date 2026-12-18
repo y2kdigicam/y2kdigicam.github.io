@@ -1,0 +1,4 @@
+{
+ "$schema":"https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+ "mcpServers":{"y2kdigicam":{"type":"streamable-http","url":"https://y2kdigicam.vercel.app/mcp","extensions":{"com.openai":{"auth":{"type":"none"}}}}}
+}

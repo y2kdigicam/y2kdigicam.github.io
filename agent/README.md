@@ -9,7 +9,7 @@ npm ci
 codex mcp add y2kdigicam -- "$(command -v node)" "$PWD/server.mjs"
 ```
 
-For other local MCP clients, use stdio with Node as the command and the absolute path to server.mjs as its sole argument. Keep the parent site files alongside agent/. Start a new session after setup. GitHub Pages serves static files only. There is no hosted MCP endpoint.
+For other local MCP clients, use stdio with Node as the command and the absolute path to server.mjs as its sole argument. Keep the parent site files alongside agent/. Start a new session after setup. GitHub Pages serves static files only. The separate [remote connector](../remote) serves an interactive editor.
 
 Ask your agent to apply Fisheye ’99 to a local photo and save a square copy.
 

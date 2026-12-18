@@ -1,0 +1,15 @@
+{
+ "$schema":"https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+ "name":"y2kdigicam","version":"1.0.0",
+ "description":"Apply retro camera presets to photos and short videos in an interactive editor.",
+ "author":{"name":"Y2K Digicam","url":"https://y2kdigicam.github.io/"},
+ "homepage":"https://y2kdigicam.github.io/",
+ "repository":"https://github.com/y2kdigicam/y2kdigicam.github.io",
+ "extensions":{"com.openai":{"interface":{
+  "displayName":"Y2K Digicam","shortDescription":"Give photos and clips a retro camera look",
+  "longDescription":"Choose from six camcorder and digital camera looks. Select a file in the editor, render in your browser and download the result.",
+  "websiteURL":"https://y2kdigicam.github.io/",
+  "privacyPolicyURL":"https://y2kdigicam.github.io/privacy.html",
+  "defaultPrompt":["Open Y2K Digicam with the Night Fisheye preset.","List the camera presets."]
+ }}}
+}
