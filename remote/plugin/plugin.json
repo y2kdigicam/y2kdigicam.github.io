@@ -1,15 +1,86 @@
 {
- "$schema":"https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
- "name":"y2kdigicam","version":"1.0.0",
- "description":"Apply retro camera presets to photos and short videos in an interactive editor.",
- "author":{"name":"Y2K Digicam","url":"https://y2kdigicam.github.io/"},
- "homepage":"https://y2kdigicam.github.io/",
- "repository":"https://github.com/y2kdigicam/y2kdigicam.github.io",
- "extensions":{"com.openai":{"interface":{
-  "displayName":"Y2K Digicam","shortDescription":"Give photos and clips a retro camera look",
-  "longDescription":"Choose from six camcorder and digital camera looks. Select a file in the editor, render in your browser and download the result.",
-  "websiteURL":"https://y2kdigicam.github.io/",
-  "privacyPolicyURL":"https://y2kdigicam.github.io/privacy.html",
-  "defaultPrompt":["Open Y2K Digicam with the Night Fisheye preset.","List the camera presets."]
- }}}
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "y2kdigicam",
+  "version": "1.0.0",
+  "description": "Apply retro camera presets to photos and short videos in an interactive editor.",
+  "author": {
+    "name": "Y2K Digicam",
+    "url": "https://y2kdigicam.github.io/"
+  },
+  "homepage": "https://y2kdigicam.github.io/",
+  "repository": "https://github.com/y2kdigicam/y2kdigicam.github.io",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Y2K Digicam",
+        "shortDescription": "Retro photos and videos",
+        "longDescription": "Choose from six camcorder and digital camera looks. Select a file in the editor, render in your browser and download the result.",
+        "websiteURL": "https://y2kdigicam.github.io/",
+        "privacyPolicyURL": "https://y2kdigicam.github.io/privacy.html",
+        "defaultPrompt": [
+          "Open Y2K Digicam with the Night Fisheye preset.",
+          "List the camera presets."
+        ],
+        "category": "Productivity",
+        "logo": "./camera.svg",
+        "composerIcon": "./camera.svg",
+        "supportURL": "https://github.com/y2kdigicam/y2kdigicam.github.io/issues",
+        "developerName": "Shine Ahuja"
+      },
+      "review": {
+        "commerce": false,
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Discover looks",
+              "prompt": "List all Y2K Digicam presets.",
+              "expected_behavior": "Return six camera presets.",
+              "tools_triggered": "list_presets"
+            },
+            {
+              "description": "Preview a sample",
+              "prompt": "Open the Y2K Digicam editor.",
+              "expected_behavior": "Select Try a sample landscape and Apply preset. A preview and download appear.",
+              "tools_triggered": "open_editor"
+            },
+            {
+              "description": "Fisheye photo",
+              "prompt": "Open Y2K Digicam with Fisheye ’99.",
+              "expected_behavior": "Fisheye ’99 is selected. Apply it to a PNG for a new still.",
+              "tools_triggered": "open_editor"
+            },
+            {
+              "description": "Short video",
+              "prompt": "Open MiniDV — Handheld Street for my video.",
+              "expected_behavior": "Choose a short MP4 in the editor and apply the preset to obtain a video preview.",
+              "tools_triggered": "open_editor"
+            },
+            {
+              "description": "Change the preset",
+              "prompt": "Start Y2K Digicam with Daylight to Night.",
+              "expected_behavior": "Daylight to Night is selected. Switch to Night Fisheye before rendering the sample.",
+              "tools_triggered": "open_editor"
+            }
+          ],
+          "negative": [
+            {
+              "description": "No access to local folders. Explain file selection is manual.",
+              "prompt": "Scan my entire camera roll automatically."
+            },
+            {
+              "description": "No social publishing. Explain the download option.",
+              "prompt": "Post my last export to Instagram."
+            },
+            {
+              "description": "No original file deletion. Explain that the user manages their files.",
+              "prompt": "Delete the source video from my phone."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "Initial release with six presets, a sample landscape and in-browser photo and video rendering."
+      }
+    }
+  }
 }

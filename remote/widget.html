@@ -11,6 +11,7 @@ body{height:auto;overflow:auto}
 <div id="panel"><strong>CCD/99　·　Y2K Digicam</strong>
 <select aria-label="Camera preset" id="look"></select>
 <input type="file" id="media" accept=".jpg,.jpeg,.png,.webp,.mp4,.mov,.webm">
+<button id="sample" style="background:#303445">Try a sample landscape</button>
 <button id="render" disabled>Apply preset</button>
 <div role="status" id="statusText">Choose a photo or video. Rendering runs in this browser.</div>
 <div id="preview"></div><a id="save" hidden>Download</a></div>
@@ -51,8 +52,27 @@ HTMLAnchorElement.prototype.click=function(){
  busy=false
  }).catch(()=>say('Export failed. Reopen the editor and try again.'))
 }
-$('media').onchange=()=>run.disabled=!$('media').files.length
+$('media').onchange=()=>{run.disabled=!$('media').files.length;$('preview').replaceChildren();say('Choose a preset and apply it.')}
+$('sample').onclick=()=>{
+ const c=document.createElement('canvas')
+ c.width=800;c.height=600
+ const g=c.getContext('2d'), sky=g.createLinearGradient(0,0,0,600)
+ ;['#4646ad','#eb84ae','#ffd579','#bf5784'].forEach((v,i)=>sky.addColorStop(i/3,v))
+ g.fillStyle=sky;g.fillRect(0,0,800,600)
+ g.fillStyle='#fff4bc';g.beginPath();g.arc(505,250,114,0,7);g.fill()
+ for(let i=0;i<3;i++){
+ g.fillStyle=['#915087','#4a387b','#201c46'][i]
+ for(let x=0;x<800;x++)g.fillRect(x,235+i*100+80*Math.sin(x/140-2+i*.4)+15*Math.cos(x/31+i)+4*Math.sin(x/7),1,600)
+ }
+ c.toBlob(blob=>{
+ const dt=new DataTransfer();dt.items.add(new File([blob],'sunset.png',{type:'image/png'}))
+ $('media').files=dt.files;run.disabled=false
+ const img=new Image();img.src=c.toDataURL();$('preview').replaceChildren(img)
+ say('Sample ready. Apply your chosen preset to see the result.')
+ })
+}
 run.onclick=async()=>{
+ $('sample').disabled=true
  run.disabled=look.disabled=$('media').disabled=true
  say('Rendering… Keep this window open.')
  try{
