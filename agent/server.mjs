@@ -8,7 +8,7 @@ import {randomUUID} from 'node:crypto'
 import {fileURLToPath} from 'node:url'
 
 const server=new McpServer({name:'y2kdigicam',version:'1.0.0'})
-const presets=['Y2K Digicam','CCD/99 — Night Fisheye','Fisheye ’99','CCD/99 — Daylight to Night','CCD/99 — Exact Reference 480×854','MiniDV — Handheld Street']
+const presets=['Y2K Digicam','CCD/99 — Night Fisheye','Fisheye ’99','CCD/99 — Daylight to Night','CCD/99 — Exact Reference 480×854','MiniDV — Handheld Street','Neon Glow','16mm Color Burn']
 const reply=value=>({content:[{type:'text',text:JSON.stringify(value)}]})
 server.registerTool('list_presets',{description:'List built-in CCD/99 looks',annotations:{readOnlyHint:true}},async()=>reply(presets))
 server.registerTool('render_media',{

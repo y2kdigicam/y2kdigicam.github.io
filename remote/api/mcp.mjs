@@ -1,6 +1,6 @@
 import html from '../editor.mjs'
-const presets=['Y2K Digicam','CCD/99 — Night Fisheye','Fisheye ’99','CCD/99 — Daylight to Night','CCD/99 — Exact Reference 480×854','MiniDV — Handheld Street']
-const uri='ui://widget/y2k-v2.html',mimeType='text/html;profile=mcp-app'
+const presets=['Y2K Digicam','CCD/99 — Night Fisheye','Fisheye ’99','CCD/99 — Daylight to Night','CCD/99 — Exact Reference 480×854','MiniDV — Handheld Street','Neon Glow','16mm Color Burn']
+const uri='ui://widget/y2k-v3.html',mimeType='text/html;profile=mcp-app'
 const resource={uri,mimeType,name:'Y2K Digicam'}
 const common={annotations:{readOnlyHint:true,destructiveHint:false,openWorldHint:false},securitySchemes:[{type:'noauth'}]}
 const tools=[

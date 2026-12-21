@@ -1,5 +1,6 @@
 <!doctype html><html><meta name="viewport" content="width=device-width,initial-scale=1">
 <style>/*STYLE*/
+#root dialog.modal-dialog,#root dialog.modal-dialog::backdrop{opacity:0;pointer-events:none}
 #root{position:fixed;left:-3000px;width:1500px;height:950px;pointer-events:none}
 body{height:auto;overflow:auto}
 #panel{padding:20px;display:grid;gap:14px;background:#111216;border-radius:16px}
@@ -42,6 +43,7 @@ HTMLAnchorElement.prototype.click=function(){
  if(!busy||!this.href.startsWith('blob:'))return originalClick.call(this)
  const name=this.download
  fetch(this.href).then(r=>r.blob()).then(blob=>{
+ if(rootEl.querySelector("dialog[open]"))rootEl.querySelector("dialog[open]").close()
  const el=document.createElement(blob.type.startsWith('video')?'video':'img')
  el.controls=true
  el.src=save.href=URL.createObjectURL(blob)
