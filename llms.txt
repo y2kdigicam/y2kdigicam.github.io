@@ -1,6 +1,6 @@
 # Y2K Digicam — CCD/99
 
-Local photo and video editor with eight camcorder looks.
+Local photo and video editor with nine camcorder looks.
 
 - [MCP connector and setup](https://github.com/y2kdigicam/y2kdigicam.github.io/tree/main/agent)
 

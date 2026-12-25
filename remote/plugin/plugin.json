@@ -14,7 +14,7 @@
       "interface": {
         "displayName": "Y2K Digicam",
         "shortDescription": "Retro photos and videos",
-        "longDescription": "Choose from eight camcorder and digital camera looks. Select a file in the editor, render in your browser and download the result.",
+        "longDescription": "Choose from nine camcorder and digital camera looks. Select a file in the editor, render in your browser and download the result.",
         "websiteURL": "https://y2kdigicam.github.io/",
         "privacyPolicyURL": "https://y2kdigicam.github.io/privacy.html",
         "defaultPrompt": [
@@ -34,7 +34,7 @@
             {
               "description": "Discover looks",
               "prompt": "List all Y2K Digicam presets.",
-              "expected_behavior": "Return eight camera presets.",
+              "expected_behavior": "Return nine camera presets.",
               "tools_triggered": "list_presets"
             },
             {
@@ -79,7 +79,7 @@
         }
       },
       "publication": {
-        "release_notes": "Initial release with eight presets, a sample landscape and in-browser photo and video rendering."
+        "release_notes": "Initial release with nine presets, a sample landscape and in-browser photo and video rendering."
       }
     }
   }
